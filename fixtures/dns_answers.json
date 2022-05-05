@@ -1,0 +1,8 @@
+{
+  "records": [
+    {"host": "cdn.example.test", "cname": "cdn.example.test.s3-website-us-east-1.amazonaws.com", "status": "NOERROR"},
+    {"host": "docs.example.test", "cname": "docs.example.test.github.io", "status": "NOERROR"},
+    {"host": "status.example.test", "cname": "status.example.test.herokuapp.com", "status": "NXDOMAIN"},
+    {"host": "shop.example.test", "cname": "shop.example.test.myshopify.com", "status": "NOERROR"}
+  ]
+}
