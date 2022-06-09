@@ -1,0 +1,28 @@
+{
+  "responses": [
+    {
+      "host": "cdn.example.test.s3-website-us-east-1.amazonaws.com",
+      "status": 404,
+      "headers": {"content-type": "text/html; charset=utf-8"},
+      "body": "<h1>NoSuchBucket</h1><p>The specified bucket does not exist</p>"
+    },
+    {
+      "host": "docs.example.test.github.io",
+      "status": 404,
+      "headers": {"content-type": "text/html"},
+      "body": "<p>There isn't a GitHub Pages site here.</p>"
+    },
+    {
+      "host": "status.example.test.herokuapp.com",
+      "status": 404,
+      "headers": {"content-type": "text/plain"},
+      "body": "Heroku | No such app"
+    },
+    {
+      "host": "shop.example.test.myshopify.com",
+      "status": 200,
+      "headers": {"content-type": "text/html"},
+      "body": "Welcome to our store"
+    }
+  ]
+}
