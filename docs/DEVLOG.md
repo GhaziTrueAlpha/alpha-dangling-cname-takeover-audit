@@ -6,3 +6,6 @@
 ## v0.5.0 — 2022-05-12
 - expand takeover-audit: add saved HTTP claim-page response fixtures implementation notes in DEVLOG
 
+## v0.7.0 — 2022-06-17
+- expand takeover-audit: add provider suffix and body-marker fingerprint catalog implementation notes in DEVLOG
+
