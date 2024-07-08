@@ -4,6 +4,9 @@ import argparse
 import json
 from pathlib import Path
 
+from recon.model import load_dns, load_http
+from recon.fingerprint import match_fingerprint
+
 
 def load_json(path):
     try:
@@ -17,11 +20,13 @@ def main(argv=None):
     parser.add_argument("--dns", required=True)
     parser.add_argument("--http", required=True)
     args = parser.parse_args(argv)
-    dns = load_json(args.dns)
-    http = load_json(args.http)
-    records = dns.get("records", []) if isinstance(dns, dict) else dns
-    responses = http.get("responses", []) if isinstance(http, dict) else http
-    print(f"loaded {len(records)} DNS records and {len(responses)} HTTP responses")
+    records = load_dns(load_json(args.dns))
+    responses = load_http(load_json(args.http))
+    for record in records:
+        response = responses.get(record.cname) or responses.get(record.host)
+        fp, hits = match_fingerprint(record.cname, response)
+        if fp:
+            print(f"{record.host} -> {fp.provider} ({len(hits)} marker(s))")
     return 0
 
 
