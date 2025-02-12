@@ -9,3 +9,6 @@
 ## v0.7.0 — 2022-06-17
 - expand takeover-audit: add provider suffix and body-marker fingerprint catalog implementation notes in DEVLOG
 
+## v0.11.0 — 2025-02-12
+- summarize takeover-audit: render Markdown and JSON reports from the CLI implementation notes in DEVLOG
+
