@@ -12,3 +12,6 @@
 ## v0.11.0 — 2025-02-12
 - summarize takeover-audit: render Markdown and JSON reports from the CLI implementation notes in DEVLOG
 
+## v0.13.0 — 2026-05-23
+- outline takeover-audit: add unit tests for fixture loaders, fingerprinting, and scoring implementation...
+
