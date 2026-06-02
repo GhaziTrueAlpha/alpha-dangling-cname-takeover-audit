@@ -15,3 +15,6 @@
 ## v0.13.0 — 2026-05-23
 - outline takeover-audit: add unit tests for fixture loaders, fingerprinting, and scoring implementation...
 
+## v0.14.0 — 2026-06-02
+- polish takeover_audit.py design notes ahead of v0.15.0
+
