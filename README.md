@@ -4,15 +4,15 @@
 
 **Stack:** Cyber Security - Hacking / Recon
 
-**Status:** v0.14.0 development checkpoint (2026-06-02)
+**Status:** v0.16.0 development checkpoint (2026-09-29)
 
 ## Recent checkpoints
-- v0.9.0 (2024-07-08): takeover-audit: join DNS and HTTP fixtures to print raw provider matches
-- v0.10.0 (2025-02-10): takeover-audit: add transparent risk scoring and confidence bands
 - v0.11.0 (2025-02-12): summarize takeover-audit: render Markdown and JSON reports from the CLI implementation notes in DEVLOG
 - v0.12.0 (2026-05-21): takeover-audit: render Markdown and JSON reports from the CLI
 - v0.13.0 (2026-05-23): outline takeover-audit: add unit tests for fixture loaders, fingerprinting, and scoring implementation...
 - v0.14.0 (2026-06-02): polish takeover_audit.py design notes ahead of v0.15.0
+- v0.15.0 (2026-09-27): takeover-audit: add unit tests for fixture loaders, fingerprinting, and scoring
+- v0.16.0 (2026-09-29): summarize takeover-audit: add CLI integration tests for JSON reports and exit codes implementation notes...
 
 ## Next milestone
-- v0.15.0: takeover-audit: add unit tests for fixture loaders, fingerprinting, and scoring
+- v0.17.0: takeover-audit: add CLI integration tests for JSON reports and exit codes

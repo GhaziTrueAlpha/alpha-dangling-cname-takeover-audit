@@ -18,3 +18,6 @@
 ## v0.14.0 — 2026-06-02
 - polish takeover_audit.py design notes ahead of v0.15.0
 
+## v0.16.0 — 2026-09-29
+- summarize takeover-audit: add CLI integration tests for JSON reports and exit codes implementation notes...
+
