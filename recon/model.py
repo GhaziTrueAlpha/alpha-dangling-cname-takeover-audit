@@ -33,7 +33,7 @@ def load_dns(payload: Any) -> list[DnsRecord]:
         if (host, cname) in seen:
             continue
         seen.add((host, cname))
-        records.append(DnsRecord(host, cname, str(row.get("status", "NOERROR")).upper()))
+        records.append(DnsRecord(host, cname, str(row.get("status", "NOERROR")).strip().upper() or "NOERROR"))
     return records
 
 
@@ -45,7 +45,10 @@ def load_http(payload: Any) -> dict[str, dict[str, Any]]:
         host = _clean(row.get("host"))
         if not host:
             continue
-        headers = {str(k).lower(): str(v) for k, v in dict(row.get("headers") or {}).items()}
+        raw_headers = row.get("headers") or {}
+        if not isinstance(raw_headers, dict):
+            raise ValueError(f"HTTP headers must be an object for {host}")
+        headers = {str(k).lower(): str(v) for k, v in raw_headers.items()}
         try:
             status = int(row.get("status", 0))
         except (TypeError, ValueError):
