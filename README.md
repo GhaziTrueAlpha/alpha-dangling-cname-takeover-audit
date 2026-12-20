@@ -1,18 +1,43 @@
 # Dangling CNAME Takeover Fixture Auditor
 
-> Security teams save DNS answers and HTTP responses during authorized recon but still compare dangling CNAMEs to provider signatures by hand. This offline auditor joins both fixture sets, detects unclaimed-service fingerprints, and ranks likely takeovers with transparent scoring and remediation evidence. It never sends network traffic.
+Security teams save DNS answers and HTTP responses during authorized recon but still compare dangling CNAMEs to provider signatures by hand. This offline auditor joins both fixture sets, detects unclaimed-service fingerprints, and ranks likely takeovers with transparent scoring and remediation evidence. It never sends network traffic.
 
-**Stack:** Cyber Security - Hacking / Recon
+**Stack:** Cyber Security - Hacking / Recon  
+**Edition:** Public  
+**Maintainer:** Alpha Insiders
 
-**Status:** v0.16.0 development checkpoint (2026-09-29)
+## Features
+- Joins saved DNS CNAME fixtures with saved HTTP status, header, and body fixtures by host or target
+- Provider fingerprint catalog covering S3 websites, GitHub Pages, Heroku, Azure App Service, Shopify, and Netlify
+- Explainable 0-100 risk scoring with confidence bands, score breakdown, evidence snippets, and remediation hints
+- Markdown or JSON reports plus CI-friendly --fail-on confidence thresholds and unittest fixture coverage
 
-## Recent checkpoints
-- v0.11.0 (2025-02-12): summarize takeover-audit: render Markdown and JSON reports from the CLI implementation notes in DEVLOG
-- v0.12.0 (2026-05-21): takeover-audit: render Markdown and JSON reports from the CLI
-- v0.13.0 (2026-05-23): outline takeover-audit: add unit tests for fixture loaders, fingerprinting, and scoring implementation...
-- v0.14.0 (2026-06-02): polish takeover_audit.py design notes ahead of v0.15.0
-- v0.15.0 (2026-09-27): takeover-audit: add unit tests for fixture loaders, fingerprinting, and scoring
-- v0.16.0 (2026-09-29): summarize takeover-audit: add CLI integration tests for JSON reports and exit codes implementation notes...
+## Quick start
+```bash
+Run python takeover_audit.py --dns fixtures/dns_answers.json --http fixtures/http_responses.json --format md to audit the bundled fixtures. Add --fail-on medium to gate CI, or --format json --output report.json for machine output. Run python -m unittest discover -s tests to execute the test suite.
+```
 
-## Next milestone
-- v0.17.0: takeover-audit: add CLI integration tests for JSON reports and exit codes
+## Project layout
+- `CHANGELOG.md`
+- `LICENSE`
+- `README.md`
+- `VERSION`
+- `docs/DEVLOG.md`
+- `fixtures/dns_answers.json`
+- `fixtures/http_responses.json`
+- `recon/__init__.py`
+- `recon/fingerprint.py`
+- `recon/model.py`
+- `recon/report.py`
+- `recon/scoring.py`
+- `takeover_audit.py`
+- `tests/test_cli.py`
+- `tests/test_core.py`
+- `tests/test_edge_cases.py`
+- `tests/test_fail_on.py`
+
+## Versioning
+This repository follows a versioned commit timeline: each commit in the history records a concrete milestone, starting from 0.1.0 up to v1.0.0. See `CHANGELOG.md` for the full release timeline.
+
+## License
+MIT © 2026 Alpha Insiders

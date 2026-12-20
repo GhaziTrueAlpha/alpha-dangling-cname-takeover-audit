@@ -10,6 +10,8 @@ from recon.fingerprint import match_fingerprint
 from recon.scoring import build_findings
 from recon.report import render_report
 
+CONFIDENCE_RANK = {"low": 0, "medium": 1, "high": 2}
+
 
 def load_json(path):
     try:
@@ -32,25 +34,37 @@ def run(dns_path, http_path, min_score=0):
     return {"summary": summary, "findings": results}
 
 
+def should_fail(findings, fail_on):
+    if fail_on == "never":
+        return False
+    threshold = CONFIDENCE_RANK[fail_on]
+    return any(CONFIDENCE_RANK[finding["confidence"]] >= threshold for finding in findings)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dns", required=True, help="saved DNS answer fixture JSON")
     parser.add_argument("--http", required=True, help="saved HTTP response fixture JSON")
     parser.add_argument("--format", choices=("md", "json"), default="md")
     parser.add_argument("--min-score", type=int, default=0)
+    parser.add_argument("--fail-on", choices=("never", "medium", "high"), default="high", help="exit 2 when a finding reaches this confidence")
     parser.add_argument("--output", help="write report to a file")
     args = parser.parse_args(argv)
     try:
-        data = run(args.dns, args.http, args.min_score)
+        data = run(args.dns, args.http, max(0, args.min_score))
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     text = render_report(data, args.format)
     if args.output:
-        Path(args.output).write_text(text, encoding="utf-8")
+        try:
+            Path(args.output).write_text(text, encoding="utf-8")
+        except OSError as exc:
+            print(f"error: cannot write report {args.output}: {exc}", file=sys.stderr)
+            return 2
     else:
         sys.stdout.write(text)
-    return 2 if any(f["confidence"] == "high" for f in data["findings"]) else 0
+    return 2 if should_fail(data["findings"], args.fail_on) else 0
 
 
 if __name__ == "__main__":
